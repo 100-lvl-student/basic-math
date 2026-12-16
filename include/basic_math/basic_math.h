@@ -130,7 +130,17 @@ namespace basic_math {
     }
 
     Error sub(const int lhs, const int rhs, int &result) {
-        return add(lhs, -rhs, result);
+        if (rhs < 0 && lhs > INT_MAX + rhs) {
+            return Error::Overflow;
+        }
+
+        if (rhs > 0 && lhs < INT_MIN + rhs) {
+            return Error::Underflow;
+        }
+
+        result = lhs - rhs;
+
+        return Error::None;
     }
 
     Error mul(int lhs, int rhs, int &result) {
