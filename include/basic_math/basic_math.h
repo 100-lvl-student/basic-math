@@ -196,7 +196,7 @@ namespace basic_math {
             return Error::None;
         }
 
-        const bool result_is_negative = result < 0 && exponent & 1;
+        const bool result_is_negative = base < 0 && exponent & 1;
 
         result = 1;
         while (exponent > 0) {
